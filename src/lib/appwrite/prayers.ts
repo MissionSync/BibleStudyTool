@@ -1,5 +1,6 @@
 import { ID, Query, type Models } from 'appwrite';
 import { databases, DATABASE_ID, COLLECTIONS } from '../appwrite';
+import { prayerIsPublicFromInput } from '../prayerVisibility';
 
 export interface Prayer extends Models.Document {
   userId: string;
@@ -17,7 +18,7 @@ export interface CreatePrayerData {
   title: string;
   prayer: string;
   date: string;
-  isPublic: boolean;
+  isPublic?: boolean;
 }
 
 export interface UpdatePrayerData {
@@ -26,6 +27,7 @@ export interface UpdatePrayerData {
   isPublic?: boolean;
   prayerAnswered?: string | null;
 }
+
 
 /**
  * Create a new prayer request
@@ -41,7 +43,7 @@ export async function createPrayer(data: CreatePrayerData): Promise<Prayer> {
       title: data.title,
       prayer: data.prayer,
       date: data.date,
-      isPublic: data.isPublic,
+      isPublic: prayerIsPublicFromInput(data.isPublic),
       prayerAnswered: null,
     }
   );
