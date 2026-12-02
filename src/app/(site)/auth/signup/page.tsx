@@ -25,6 +25,15 @@ export default function SignupPage() {
 
   useEffect(() => {
     if (!authLoading && user) {
+      // A just-completed signup sets this flag and routes to /onboarding.
+      // Existing sessions should still go to the dashboard.
+      try {
+        if (sessionStorage.getItem('bnj:just-signed-up') === 'true') {
+          return;
+        }
+      } catch {
+        // If sessionStorage is unavailable, keep the previous dashboard redirect.
+      }
       router.push('/dashboard');
     }
   }, [user, authLoading, router]);
@@ -88,10 +97,15 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
+      try {
+        sessionStorage.setItem('bnj:just-signed-up', 'true');
+      } catch {
+        // Onboarding is still reachable if the user visits /onboarding.
+      }
       await signUp(email, password, name);
       await refreshUser();
       showToast('Welcome to Bible Notes Journal.', 'success');
-      router.push('/dashboard');
+      router.push('/onboarding');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Failed to create account. Please try again.';
       setErrors({ form: message });

@@ -1,0 +1,4 @@
+# The in-app footer donation link is configured separately with
+# NEXT_PUBLIC_STRIPE_SUPPORT_LINK (a Stripe Payment Link with a $5 minimum).
+# This custom entry points GitHub visitors to the live app.
+custom: ["https://biblenotesjournal.app"]
