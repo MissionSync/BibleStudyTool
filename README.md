@@ -1,22 +1,27 @@
-# Bible Study Tool
+# Bible Notes Journal
 
-A Next.js-based Bible study application with interactive knowledge graph visualization, note-taking capabilities, and intelligent cross-referencing.
+A contemplative space for Scripture study and personal reflection.
+
+Live site: [biblenotesjournal.app](https://biblenotesjournal.app)
+
+Bible Notes Journal is a Next.js app with an interactive knowledge graph, study notes, guided study plans, and prayer requests. It is operated by Poietes LLC and hosted as an Appwrite SSR site.
 
 ## Features
 
-- **Interactive Knowledge Graph** - Visualize connections between Bible passages, themes, people, and places
-- **Rich Note-Taking** - Create and organize study notes with automatic Bible reference detection
-- **Smart Linking** - Automatically link notes to passages, themes, and related content
-- **Study Plans** - Pre-configured study plans (starting with 1 John)
-- **Visual Analytics** - See patterns and connections in your Bible study journey
+- **Interactive knowledge graph** - Visualize connections between Bible passages, themes, people, and places
+- **Study notes** - Create and organize notes with automatic Bible reference detection
+- **Smart linking** - Link notes to passages, themes, and related content
+- **Study plans** - Guided weekly readings, including a New Testament plan and a Psalms plan
+- **Prayer requests** - Keep private prayers and optionally share with the community
+- **Progressive web app** - Installable, with offline-friendly caching
 
 ## Tech Stack
 
-- **App:** Next.js, React, TypeScript, TailwindCSS, hosted as an Appwrite SSR Site
+- **App:** Next.js, React, TypeScript, Tailwind CSS, hosted as an Appwrite SSR Site
 - **Data and auth:** the same Appwrite project as the site
 - **Visualization:** React Flow, D3.js
-- **Editor:** TipTap (rich text editor)
-- **State Management:** Zustand
+- **Editor:** TipTap
+- **State management:** Zustand and TanStack Query
 
 ## Getting Started
 
@@ -25,49 +30,53 @@ A Next.js-based Bible study application with interactive knowledge graph visuali
 - Node.js 18+ and npm
 - An Appwrite Cloud account (free tier available)
 
-### Setup Instructions
+### Setup
 
-1. **Clone the repository**
+1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/MissionSync/BibleStudyTool.git
 cd BibleStudyTool
 ```
 
-2.**Install dependencies**
+2. Install dependencies
 
 ```bash
 npm install
 ```
 
-3.**Set up Appwrite Cloud**
+3. Set up Appwrite Cloud
 
 - Go to <https://cloud.appwrite.io>
-- Create a free account
-- Create a new project named `bible-study-tool`
-- Copy your Project ID
+- Create a project
+- Copy your Project ID and Database ID
 
-4.**Configure environment variables**
+4. Configure environment variables
 
-Create a `.env.local` file in the root directory:
+Copy `.env.example` to `.env.local` and fill in:
 
 ```env
 NEXT_PUBLIC_APPWRITE_ENDPOINT=https://cloud.appwrite.io/v1
 NEXT_PUBLIC_APPWRITE_PROJECT_ID=<your-project-id>
+NEXT_PUBLIC_APPWRITE_DATABASE_ID=<your-database-id>
 ```
 
-5.**Create database collections**
+See `.env.example` for optional variables such as the site URL, the support payment link, and the Cloudflare Web Analytics token.
 
-In your Appwrite Cloud console, create the following collections in a database named `bible_study`:
+5. Create database collections
+
+In the Appwrite console, create a database and the collections the app expects:
 
 - `notes`
 - `graph_nodes`
 - `graph_edges`
 - `themes`
+- `prayers`
+- `feedback_responses`
 
-See `Deployment_Alternatives.md` for detailed schema specifications.
+Do not change live console settings from this repository. Collection names in code live in `src/lib/appwrite.ts`.
 
-6.**Run the development server**
+6. Run the development server
 
 ```bash
 npm run dev
@@ -77,47 +86,42 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 ## Documentation
 
-- **[Bible_Study_App_Plan.md](./Bible_Study_App_Plan.md)** - Complete implementation plan with features, timeline, and architecture
-- **[Deployment_Alternatives.md](./Deployment_Alternatives.md)** - Detailed backend setup guide for Appwrite Cloud
-- **[SELF_HOST_DIGITALOCEAN_GUIDE.md](./SELF_HOST_DIGITALOCEAN_GUIDE.md)** - Alternative self-hosting instructions (archived)
+- [Integration guide](docs/INTEGRATION_GUIDE.md)
+- [Knowledge graph implementation](docs/KNOWLEDGE_GRAPH_IMPLEMENTATION.md)
+- [Knowledge graph README](docs/README_KNOWLEDGE_GRAPH.md)
+- [Supporting components](docs/SUPPORTING_COMPONENTS_GUIDE.md)
 
 ## Project Structure
 
 ```md
 src/
 ├── app/                    # Next.js app directory
-│   ├── study/[planId]/     # Study plan pages
-│   │   └── graph/          # Knowledge graph visualization
+│   ├── (site)/             # Marketing and signed-in app routes
+│   ├── share/              # Public shared-note pages
 │   └── api/                # API routes
 ├── components/
 │   ├── graph/              # Knowledge graph components
-│   │   ├── KnowledgeGraph.tsx
-│   │   ├── GraphControls.tsx
-│   │   └── nodes/          # Custom node types
-│   └── notes/              # Note-taking components
-│       ├── NoteEditor.tsx
-│       └── NoteSidebar.tsx
+│   ├── notes/              # Note-taking components
+│   └── ui/                 # Shared UI, including the site footer
 ├── lib/
 │   ├── appwrite.ts         # Appwrite client configuration
 │   └── appwrite/           # Appwrite service modules
-│       ├── notes.ts
-│       ├── graphNodes.ts
-│       ├── graphEdges.ts
-│       └── themes.ts
 └── data/
-    └── first-study-plan-data.ts  # Initial 1 John study data
+    └── studyPlans/         # Guided study plan data
 ```
 
 ## Database Schema
 
-The application uses four main collections:
+The application uses these collections:
 
 1. **notes** - User study notes with Bible references and tags
 2. **graph_nodes** - Visual nodes (passages, themes, people, places, books)
 3. **graph_edges** - Connections between nodes
 4. **themes** - Predefined and custom study themes
+5. **prayers** - Prayer requests
+6. **feedback_responses** - Optional feedback responses
 
-Full schema details are in `Deployment_Alternatives.md`.
+Collection IDs are defined in `src/lib/appwrite.ts`.
 
 ## Deployment
 
@@ -137,9 +141,9 @@ Server routes read the ephemeral Appwrite Sites key from the `x-appwrite-key` re
 
 ### Optional support link
 
-Create a Stripe Payment Link with "Let customers choose what to pay", suggested $3, minimum $1, then set `STRIPE_SUPPORT_LINK`.
+Create a Stripe Payment Link with "Let customers choose what to pay" and a $5 minimum, then set `NEXT_PUBLIC_STRIPE_SUPPORT_LINK`.
 
-Next.js inlines public env vars at build time and only exposes names that start with `NEXT_PUBLIC_`. The exact variable is `NEXT_PUBLIC_STRIPE_SUPPORT_LINK`. The footer reads it from the `STRIPE_SUPPORT_LINK` constant. If the variable is unset or empty, the link is not rendered. No Stripe secret key or SDK is required. Set the variable in the Appwrite Site environment before building so the footer can include it.
+Next.js inlines public env vars at build time and only exposes names that start with `NEXT_PUBLIC_`. The footer reads the link from the `STRIPE_SUPPORT_LINK` constant in `src/lib/supportLink.ts`. If the variable is unset or empty, the link is not rendered. No Stripe secret key or SDK is required. Set the variable in the Appwrite Site environment before building so the footer can include it.
 
 ### Cloudflare Web Analytics
 
@@ -148,8 +152,6 @@ DNS for biblenotesjournal.app is gray-cloud, so Cloudflare cannot inject the Web
 Cassidy creates the token in the Cloudflare dashboard under Web Analytics > Add a site (biblenotesjournal.app), sets it as an Appwrite Sites environment variable named `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN`, and redeploys. See the [Cloudflare Web Analytics get started guide](https://developers.cloudflare.com/web-analytics/get-started/).
 
 `/share` is the only route with a Content-Security-Policy. That policy allows `https://static.cloudflareinsights.com` on `script-src` and `https://cloudflareinsights.com` on `connect-src`.
-
-Collection schema details are in `Deployment_Alternatives.md`.
 
 ### Read-only collection export
 
@@ -169,15 +171,14 @@ npm start
 
 # Run linting
 npm run lint
+
+# Run tests
+npm test
 ```
-
-## Contributing
-
-This is a personal Bible study tool project. Feel free to fork and customize for your own use.
 
 ## License
 
-MIT
+MIT License. Copyright (c) 2026 Poietes LLC. See [LICENSE](./LICENSE).
 
 ## Acknowledgments
 
