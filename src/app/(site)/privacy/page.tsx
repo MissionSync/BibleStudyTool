@@ -54,7 +54,7 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         For privacy questions, contact Poietes LLC, the operator of Bible Notes
-        Journal. A public contact email can be added after legal review.
+        Journal. Contact details will be listed here.
       </p>
     </LegalPage>
   );

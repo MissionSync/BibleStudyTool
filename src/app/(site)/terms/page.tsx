@@ -53,8 +53,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms can be directed to Poietes LLC, the
-        operator of Bible Notes Journal. A public contact email can be added
-        after legal review.
+        operator of Bible Notes Journal. Contact details will be listed here.
       </p>
     </LegalPage>
   );
