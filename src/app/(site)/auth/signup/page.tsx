@@ -266,16 +266,7 @@ export default function SignupPage() {
           </button>
         </form>
 
-        <p className="mt-8 text-xs text-center" style={{ color: 'var(--text-tertiary)', lineHeight: 1.6 }}>
-          See the{' '}
-          <Link href="/privacy" style={{ color: 'var(--accent)' }}>
-            privacy
-          </Link>
-          {' '}page.
-        </p>
-
-        {/* Footer */}
-        <p className="mt-6 text-sm text-center" style={{ color: 'var(--text-secondary)' }}>
+        <p className="mt-8 text-sm text-center" style={{ color: 'var(--text-secondary)' }}>
           Have an account?{' '}
           <Link href="/auth/login" style={{ color: 'var(--accent)' }}>
             Sign in
