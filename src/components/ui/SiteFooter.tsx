@@ -24,6 +24,11 @@ export function SiteFooter() {
           </a>
           <PoietesCredit />
         </p>
+        <nav className="site-footer-legal" aria-label="Legal">
+          <Link href="/privacy" className="site-footer-link">
+            Privacy
+          </Link>
+        </nav>
         <SupportLink />
       </div>
     </footer>

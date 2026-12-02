@@ -1,9 +1,12 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SiteFooter } from '@/components/ui/SiteFooter';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { Databases, Query } from 'node-appwrite';
 import DOMPurify from 'isomorphic-dompurify';
+import { SHARE_SIGNUP_HREF } from '@/lib/seoRoutes';
 import {
   APPWRITE_SITE_KEY_HEADER,
   createAppwriteServerClient,
@@ -57,6 +60,43 @@ async function getSharedNote(token: string): Promise<SharedNote | null> {
 
 interface PageProps {
   params: Promise<{ token: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { token } = await params;
+  const note = await getSharedNote(token);
+  if (!note) {
+    return {
+      title: 'Shared note',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const description = 'A study note shared from Bible Notes Journal';
+  return {
+    title: note.title,
+    description,
+    robots: { index: false, follow: false },
+    openGraph: {
+      title: note.title,
+      description,
+      type: 'article',
+      images: [
+        {
+          url: '/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: 'Bible Notes Journal',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: note.title,
+      description,
+      images: ['/og-image.png'],
+    },
+  };
 }
 
 export default async function SharedNotePage({ params }: PageProps) {
@@ -122,6 +162,13 @@ export default async function SharedNotePage({ params }: PageProps) {
           }}
         />
       </main>
+
+      <section className="share-cta">
+        <p>This note was shared from Bible Notes Journal, a free place for Scripture study and reflection.</p>
+        <Link href={SHARE_SIGNUP_HREF} className="btn-primary">
+          Start your own free Bible Notes Journal
+        </Link>
+      </section>
 
       <SiteFooter />
     </div>
