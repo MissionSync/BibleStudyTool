@@ -10,10 +10,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy">
       <p className="legal-review">
-        This page is a general information placeholder. It names Poietes LLC as
-        the operator of Bible Notes Journal. It has not been reviewed by counsel
-        and is not legal advice. Cassidy should have this copy legally reviewed
-        before relying on it.
+        This policy is being finalized. It is a general summary and is not
+        legal advice.
       </p>
       <p>Last updated: December 1, 2026</p>
       <h2>Who we are</h2>

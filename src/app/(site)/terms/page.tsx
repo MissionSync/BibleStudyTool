@@ -10,10 +10,8 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of Use">
       <p className="legal-review">
-        This page is a general information placeholder. It names Poietes LLC as
-        the operator of Bible Notes Journal. It has not been reviewed by counsel
-        and is not legal advice. Cassidy should have this copy legally reviewed
-        before relying on it.
+        These terms are being finalized. They are a general summary and are not
+        legal advice.
       </p>
       <p>Last updated: December 1, 2026</p>
       <h2>Agreement</h2>
