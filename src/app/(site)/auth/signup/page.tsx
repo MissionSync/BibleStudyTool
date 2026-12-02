@@ -253,15 +253,11 @@ export default function SignupPage() {
         </form>
 
         <p className="mt-8 text-xs text-center" style={{ color: 'var(--text-tertiary)', lineHeight: 1.6 }}>
-          By creating an account you agree to the{' '}
-          <Link href="/terms" style={{ color: 'var(--accent)' }}>
-            Terms of Use
-          </Link>
-          {' '}and{' '}
+          See the{' '}
           <Link href="/privacy" style={{ color: 'var(--accent)' }}>
-            Privacy Policy
+            privacy
           </Link>
-          .
+          {' '}page.
         </p>
 
         {/* Footer */}

@@ -34,7 +34,6 @@ describe('robots and sitemap', () => {
     expect(urls).toEqual([
       'https://biblenotesjournal.app/',
       'https://biblenotesjournal.app/privacy',
-      'https://biblenotesjournal.app/terms',
       'https://biblenotesjournal.app/auth/signup',
       'https://biblenotesjournal.app/auth/login',
     ]);

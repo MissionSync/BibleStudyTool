@@ -11,7 +11,7 @@ export const ROBOTS_DISALLOW = [
   '/share',
 ];
 
-export const SITEMAP_PATHS = ['/', '/privacy', '/terms', '/auth/signup', '/auth/login'] as const;
+export const SITEMAP_PATHS = ['/', '/privacy', '/auth/signup', '/auth/login'] as const;
 
 export function robotsConfig(siteUrl: string | undefined | null): MetadataRoute.Robots {
   const origin = siteOriginFromEnv(siteUrl);

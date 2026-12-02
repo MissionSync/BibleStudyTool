@@ -28,9 +28,6 @@ export function SiteFooter() {
           <Link href="/privacy" className="site-footer-link">
             Privacy
           </Link>
-          <Link href="/terms" className="site-footer-link">
-            Terms
-          </Link>
         </nav>
         <SupportLink />
       </div>
