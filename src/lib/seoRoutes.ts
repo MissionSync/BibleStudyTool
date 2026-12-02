@@ -11,7 +11,7 @@ export const ROBOTS_DISALLOW = [
   '/share',
 ];
 
-export const SITEMAP_PATHS = ['/', '/privacy', '/auth/signup', '/auth/login'] as const;
+export const SITEMAP_PATHS = ['/', '/auth/signup', '/auth/login'] as const;
 
 export function robotsConfig(siteUrl: string | undefined | null): MetadataRoute.Robots {
   const origin = siteOriginFromEnv(siteUrl);
@@ -32,7 +32,7 @@ export function sitemapEntries(siteUrl: string | undefined | null): MetadataRout
   return SITEMAP_PATHS.map((path) => ({
     url: path === '/' ? `${origin}/` : `${origin}${path}`,
     changeFrequency: 'monthly' as const,
-    priority: path === '/' ? 1 : path.startsWith('/auth') ? 0.5 : 0.7,
+    priority: path === '/' ? 1 : 0.5,
   }));
 }
 

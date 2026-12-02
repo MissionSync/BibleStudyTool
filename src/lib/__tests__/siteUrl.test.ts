@@ -29,14 +29,14 @@ describe('robots and sitemap', () => {
     expect(ROBOTS_DISALLOW).toEqual(expect.arrayContaining(['/dashboard', '/notes', '/prayer', '/share', '/api/']));
   });
 
-  it('lists public marketing and legal URLs', () => {
+  it('lists public marketing and auth URLs', () => {
     const urls = sitemapEntries('https://biblenotesjournal.app').map((entry) => entry.url);
     expect(urls).toEqual([
       'https://biblenotesjournal.app/',
-      'https://biblenotesjournal.app/privacy',
       'https://biblenotesjournal.app/auth/signup',
       'https://biblenotesjournal.app/auth/login',
     ]);
+    expect(urls.some((url) => url.includes('/privacy'))).toBe(false);
   });
 
   it('sends shared-note visitors to signup with a share referral', () => {
