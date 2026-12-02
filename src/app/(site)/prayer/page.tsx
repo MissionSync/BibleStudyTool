@@ -162,7 +162,7 @@ export default function PrayerPage() {
   const [title, setTitle] = useState('');
   const [prayerText, setPrayerText] = useState('');
   const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
-  const [isPublic, setIsPublic] = useState(true);
+  const [isPublic, setIsPublic] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -174,7 +174,7 @@ export default function PrayerPage() {
     setTitle('');
     setPrayerText('');
     setDate(new Date().toISOString().split('T')[0]);
-    setIsPublic(true);
+    setIsPublic(false);
     setShowForm(false);
   };
 
@@ -387,7 +387,7 @@ export default function PrayerPage() {
                 </span>
               </label>
               <p className="text-xs mt-1 ml-7" style={{ color: 'var(--text-tertiary)' }}>
-                Private prayers are only visible to you
+                New prayers are private by default and only visible to you unless you choose to share
               </p>
             </div>
 
