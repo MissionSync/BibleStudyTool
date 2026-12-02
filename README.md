@@ -178,7 +178,7 @@ npm test
 
 ## License
 
-Copyright (c) 2026 Poietes LLC. All rights reserved. See [LICENSE](./LICENSE).
+MIT License. Copyright (c) 2026 Poietes LLC. See [LICENSE](./LICENSE).
 
 ## Acknowledgments
 
