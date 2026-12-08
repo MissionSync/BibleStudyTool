@@ -33,7 +33,7 @@
     "reactflow": "^11.11.4"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.4.6",
+    "@next/bundle-analyzer": "^16.5.0",
     "@serwist/cli": "^9.5.13",
     "@serwist/next": "^9.5.13",
     "@tailwindcss/postcss": "^4",
