@@ -46,7 +46,7 @@ function fixtureDocument(id: string, createdAt: string): Pick<
     $createdAt: createdAt,
     $updatedAt: createdAt,
     $permissions: [],
-    $sequence: 0,
+    $sequence: '0',
   };
 }
 
