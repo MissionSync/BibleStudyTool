@@ -118,7 +118,7 @@ export default function WeekDetailPage({ params }: PageProps) {
 
         {/* Actions */}
         <section className="mb-12">
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="action-row">
             <Link
               href={`/study/${planId}/${week.week}/graph`}
               className="btn-primary text-center"
