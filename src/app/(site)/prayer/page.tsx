@@ -273,7 +273,7 @@ export default function PrayerPage() {
           &larr; Dashboard
         </Link>
 
-        <div className="flex items-start justify-between gap-6">
+        <div className="page-header-row">
           <div>
             <h1
               className="text-3xl mb-2"
@@ -391,7 +391,7 @@ export default function PrayerPage() {
               </p>
             </div>
 
-            <div className="flex gap-3">
+            <div className="action-row">
               <button
                 type="submit"
                 disabled={createPrayer.isPending}
@@ -450,7 +450,7 @@ export default function PrayerPage() {
               />
             </div>
 
-            <div className="flex gap-3">
+            <div className="action-row">
               <button
                 onClick={handleSubmitAnswer}
                 disabled={!answerText.trim() || updatePrayer.isPending}

@@ -331,7 +331,7 @@ export default function NotesPage() {
           &larr; Dashboard
         </Link>
 
-        <div className="notes-header">
+        <div className="notes-header page-header-row">
           <div>
             <h1 className="reading-title">Study Notes</h1>
             <p className="reading-lede">Capture insights from your Bible study</p>
@@ -543,7 +543,7 @@ export default function NotesPage() {
           marginTop: '2rem',
         }}
       >
-        <div className="content-narrow notes-tips" style={{ padding: '3rem 1.5rem' }}>
+        <div className="content-narrow notes-tips section-panel">
           <h2
             className="text-xl"
             style={{

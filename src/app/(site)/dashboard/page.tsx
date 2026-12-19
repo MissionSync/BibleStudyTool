@@ -88,7 +88,7 @@ export default function DashboardPage() {
           <p className="mb-6" style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
             {currentWeek.reading}
           </p>
-          <div className="flex gap-3">
+          <div className="action-row">
             <Link href={`/study/nt/${currentWeek.week}`} className="btn-primary text-sm">
               Begin Reading
             </Link>

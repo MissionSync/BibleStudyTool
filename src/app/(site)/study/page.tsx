@@ -136,7 +136,7 @@ export default function StudyPlansPage() {
           marginTop: '2rem',
         }}
       >
-        <div className="content-narrow" style={{ padding: '3rem 1.5rem' }}>
+        <div className="content-narrow section-panel">
           <h2
             className="text-xl"
             style={{

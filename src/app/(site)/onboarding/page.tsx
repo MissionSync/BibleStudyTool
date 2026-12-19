@@ -79,12 +79,13 @@ export default function OnboardingPage() {
         </div>
 
         <ol
-          className="mb-10 flex justify-center gap-3 text-xs uppercase tracking-wider"
+          className="mb-10 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs uppercase tracking-wider"
           style={{ color: 'var(--text-tertiary)' }}
         >
           {STEPS.map((label, index) => (
             <li
               key={label}
+              className="whitespace-nowrap"
               style={{ color: index === step ? 'var(--accent)' : 'var(--text-tertiary)', fontWeight: index === step ? 600 : 400 }}
             >
               {index + 1}. {label}
