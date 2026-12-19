@@ -748,6 +748,8 @@ blockquote {
   font-size: 0.78rem;
   font-weight: 500;
   background: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-ghost:hover {
@@ -1164,10 +1166,13 @@ button.app-nav-link:hover {
 /* Auth */
 .auth-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3rem 1.25rem;
+  padding: max(1.5rem, var(--page-gutter)) var(--page-gutter);
+  box-sizing: border-box;
 }
 
 .auth-card {
@@ -1176,12 +1181,14 @@ button.app-nav-link:hover {
   border: 1px solid var(--rule);
   background: color-mix(in srgb, var(--bg-card) 86%, transparent);
   padding: 2.75rem 2.15rem 2.4rem;
+  /* Auto margins center the card when it fits, and collapse to the page
+     gutter when the card is taller than the screen. */
+  margin-block: auto;
 }
 
 @media (max-width: 640px) {
   .auth-page {
-    padding: 1.5rem var(--page-gutter);
-    align-items: flex-start;
+    padding: var(--page-gutter);
   }
 
   .auth-card {
@@ -1289,9 +1296,21 @@ button.app-nav-link:hover {
 
 @media (max-width: 860px) {
   .wrap { padding-inline: 22px; }
-  .mast-inner { grid-template-columns: 1fr auto; }
+  .mast-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem;
+  }
   .mast-left,
   .mast-signin { display: none; }
+  .mast-right { gap: 0.65rem; }
+  .mast .brand-mark {
+    min-width: 0;
+    font-size: clamp(1.28rem, 5.4vw, 1.7rem);
+  }
+  .btn-ghost {
+    padding: 8px 12px;
+    letter-spacing: 0.12em;
+  }
   .hero { padding: 3.5rem 0 0; }
   .ornament::before,
   .ornament::after { width: 36px; }
@@ -1323,6 +1342,14 @@ button.app-nav-link:hover {
   .app-nav-link { letter-spacing: 0.12em; font-size: 0.68rem; }
   .app-nav-links { gap: 0.75rem 0.95rem; }
   .study-map-bar-inner { align-items: flex-start; }
+}
+
+@media (max-width: 380px) {
+  .mast .brand-mark {
+    white-space: normal;
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1678,6 +1705,28 @@ button.app-nav-link:hover {
 
 .section-panel {
   padding-block: 3rem;
+}
+
+.onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 0.5rem;
+  row-gap: 0.35rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.onboarding-steps li {
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .onboarding-steps {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
 }
 
 @media (max-width: 640px) {

@@ -79,7 +79,7 @@ export default function OnboardingPage() {
         </div>
 
         <ol
-          className="mb-10 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs uppercase tracking-wider"
+          className="onboarding-steps mb-10 text-xs uppercase tracking-wider"
           style={{ color: 'var(--text-tertiary)' }}
         >
           {STEPS.map((label, index) => (
