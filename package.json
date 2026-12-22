@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
-    "@tanstack/react-query-persist-client": "^5.90.22",
+    "@tanstack/react-query-persist-client": "^5.108.9",
     "@tiptap/react": "^3.34.0",
     "@tiptap/starter-kit": "^3.34.0",
     "appwrite": "^29.5.0",
