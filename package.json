@@ -18,8 +18,8 @@
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-query-persist-client": "^5.108.9",
-    "@tiptap/react": "^3.34.0",
-    "@tiptap/starter-kit": "^3.34.0",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "appwrite": "^29.5.0",
     "dagre": "^0.8.5",
     "html-to-image": "^1.11.13",
